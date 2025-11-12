@@ -22,6 +22,7 @@ public class PlayerRespawn : MonoBehaviour
     private Collider2D _collider;
     private Renderer _renderer;
     public bool IsInvincible => _isInvincible;
+    AudioManager audioManager;
 
     void Awake()
     {
@@ -29,6 +30,7 @@ public class PlayerRespawn : MonoBehaviour
         _animator = GetComponent<Animator>();
         _collider = GetComponent<Collider2D>();
         _renderer = GetComponent<Renderer>();
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -36,6 +38,7 @@ public class PlayerRespawn : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Enemy") && !_isDead && !_isInvincible)
         {
+            audioManager.PlaySFX(audioManager.death);
             DieAndRespawn();
         }
     }

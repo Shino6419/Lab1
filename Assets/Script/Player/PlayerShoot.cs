@@ -20,7 +20,12 @@ public class PlayerShoot : MonoBehaviour
     private bool _fireSingle;
     private float _lastFireTime;
     [SerializeField] private int Level = 1;
+    AudioManager audioManager;
 
+    private void Awake()
+    {
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
     void Update()
     {
         if (_fireContinuously || _fireSingle)
@@ -47,12 +52,16 @@ public class PlayerShoot : MonoBehaviour
     private void FireBullet()
     {
         if (Level == 1)
+        {
             ShootFromOffset(_gunOffset_1);
-
+            audioManager.PlaySFX(audioManager.shoot);
+        }
         if (Level == 2)
         {
+            audioManager.PlaySFX(audioManager.shoot);
             ShootFromOffset(_gunOffset_2);
             ShootFromOffset(_gunOffset_3);
+
         }
 
         if (Level == 3)
@@ -60,12 +69,12 @@ public class PlayerShoot : MonoBehaviour
             ShootFromOffset(_gunOffset_1);
             ShootFromOffset(_gunOffset_2);
             ShootFromOffset(_gunOffset_3);
+            audioManager.PlaySFX(audioManager.shoot);
         }
     }
 
     private void ShootFromOffset(Transform offset)
     {
-        if (offset == null) return;
 
         GameObject bullet = Instantiate(_bulletPrefab, offset.position, transform.rotation);
         Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();

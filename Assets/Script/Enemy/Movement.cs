@@ -38,17 +38,15 @@ public class Movement : MonoBehaviour
     {
         Vector3 screenPos = cam.WorldToViewportPoint(transform.position);
 
-        // Chạm tường trái/phải → đảo hướng X
+
         if (screenPos.x <= 0f || screenPos.x >= 1f)
         {
             direction.x = -direction.x;
-
-            // Giữ vật thể trong biên
             float clampedX = Mathf.Clamp01(screenPos.x);
             Vector3 newWorldPos = cam.ViewportToWorldPoint(new Vector3(clampedX, screenPos.y, screenPos.z));
             transform.position = new Vector3(newWorldPos.x, transform.position.y, transform.position.z);
         }
 
-        
+
     }
 }

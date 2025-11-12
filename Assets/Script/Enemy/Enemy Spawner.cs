@@ -39,23 +39,23 @@ public class EnemySpawner : MonoBehaviour
         _timeSinceMinDecre += Time.deltaTime;
         _timeSinceMaxDecre += Time.deltaTime;
 
-        // Kiểm tra nếu đủ thời gian để giảm minimum spawn time
+
         if (_timeSinceMinDecre >= _timeMinDecre)
         {
             _timeSinceMinDecre = 0f;
             _minimumSpawnTime = Mathf.Max(_minimumSpawnTime - 1f, _minDecre);
         }
 
-        // Kiểm tra nếu đủ thời gian để giảm maximum spawn time
+
         if (_timeSinceMaxDecre >= _timeMaxDecre)
         {
             _timeSinceMaxDecre = 0f;
             _maximumSpawnTime = Mathf.Max(_maximumSpawnTime - 1f, _maxDecre);
         }
 
-        // Spawn enemy nếu đủ thời gian và chưa vượt quá số lượng tối đa
+
         if (_timeUntilSpawn <= 0)
-        {   
+        {
             int currentEnemyCount = GameObject.FindGameObjectsWithTag("Enemy").Length;
             if (currentEnemyCount < _maxEnemy)
             {
